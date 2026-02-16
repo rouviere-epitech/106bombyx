@@ -3,7 +3,7 @@ PY = python3
 RM = rm -f
 
 NAME = 106bombyx
-INPUT = 106bombyx.py
+INPUT = src/106bombyx.py
 
 .PHONY: all clean fclean re
 
