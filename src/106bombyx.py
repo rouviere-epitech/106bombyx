@@ -17,7 +17,7 @@ def main():
     if len(sys.argv) == 3:
         n = int(sys.argv[1])
         k = float(sys.argv[2])
-        if (k < 1 or k > 4):
+        if k < 1 or k > 4 or n < 0:
             print("Bad Usage")
             exit(84)
 
@@ -31,6 +31,9 @@ def main():
         i0 = int(sys.argv[2])
         i1 = int(sys.argv[3])
         k = 1.0
+        if i0 > i1 or i0 < 0 or i1 < 0 or n < 0:
+            print("Bad Usage")
+            exit(84)
 
         while (k <= 4):
             x = n
