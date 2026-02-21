@@ -15,7 +15,11 @@ def main():
         exit(84)
 
     if len(sys.argv) == 3:
-        n = int(sys.argv[1])
+        try :
+            n = int(sys.argv[1])
+        except:
+            print("Bad Usage")
+            exit(84)
         k = float(sys.argv[2])
         if k < 1 or k > 4 or n < 0:
             print("Bad Usage")
@@ -27,9 +31,13 @@ def main():
         exit(0)
 
     if len(sys.argv) == 4:
-        n = int(sys.argv[1])
-        i0 = int(sys.argv[2])
-        i1 = int(sys.argv[3])
+        try:
+            n = int(sys.argv[1])
+            i0 = int(sys.argv[2])
+            i1 = int(sys.argv[3])
+        except:
+            print("Bad Usage")
+            exit(84)
         k = 1.0
         if i0 > i1 or i0 < 0 or i1 < 0 or n < 0:
             print("Bad Usage")
