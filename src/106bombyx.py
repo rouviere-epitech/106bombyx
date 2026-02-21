@@ -1,28 +1,27 @@
 import sys
 
-def usage(flag:str):
-    if flag == "-h":
-        with open('usage.txt', 'r') as f:
-            print(f.read())
-        exit(0)
+def usage():
+    with open('README/usage.txt', 'r') as f:
+        print(f.read())
+    exit(0)
 
 def main():
     if len(sys.argv) == 2 and sys.argv[1] == "-h":
         usage()
 
     if len(sys.argv) < 2 or len(sys.argv) > 4:
-        print("Bad usage !")
+        print("Bad usage !", file=sys.stderr)
         exit(84)
 
     if len(sys.argv) == 3:
         try :
             n = int(sys.argv[1])
+            k = float(sys.argv[2])
         except:
-            print("Bad Usage")
+            print("Bad usage !", file=sys.stderr)
             exit(84)
-        k = float(sys.argv[2])
         if k < 1 or k > 4 or n < 0:
-            print("Bad Usage")
+            print("Bad usage !", file=sys.stderr)
             exit(84)
 
         for i in range (1, 101):
@@ -36,21 +35,22 @@ def main():
             i0 = int(sys.argv[2])
             i1 = int(sys.argv[3])
         except:
-            print("Bad Usage")
+            print("Bad usage !", file=sys.stderr)
             exit(84)
         k = 1.0
         if i0 > i1 or i0 < 0 or i1 < 0 or n < 0:
-            print("Bad Usage")
+            print("Bad usage !", file=sys.stderr)
             exit(84)
 
-        while (k <= 4):
+        for step in range(301):
+            k = round(1.0 + step * 0.01, 2)
             x = n
             for i in range (1, i1 + 1):
                 if i >= i0:
                     print(f"{k:.2f} {x:.2f}")
                 x = (k * x * (1000 - x)) / 1000
-            k += 0.01
         exit(0)
+    print("Bad usage !", file=sys.stderr)
     exit(84)
 
 main()
