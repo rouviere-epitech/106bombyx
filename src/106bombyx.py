@@ -45,6 +45,8 @@ def main():
         for step in range(301):
             k = round(1.0 + step * 0.01, 2)
             x = n
+            if i0 == 0:
+                print(f"{k:.2f} {x:.2f}")
             for i in range (1, i1 + 1):
                 if i >= i0:
                     print(f"{k:.2f} {x:.2f}")
