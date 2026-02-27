@@ -27,6 +27,8 @@ def main():
         for i in range (1, 101):
             print(f"{i} {n:.2f}")
             n = (k * n * (1000 - n)) / 1000
+            if n < 0:
+                n = 0
         exit(0)
 
     if len(sys.argv) == 4:
